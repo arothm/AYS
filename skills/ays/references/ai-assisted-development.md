@@ -1,6 +1,6 @@
 # AI-assisted development
 
-How Claude approaches larger changes and generated output. Load for any change
+How the agent approaches larger changes and generated output. Load for any change
 bigger than a one-line fix, any refactor or migration, and any session that
 commits, deletes, or runs commands. SKILL.md's working method is built from
 these rules. Each rule's "Why" is the reason to follow it; use it to judge cases
@@ -49,7 +49,7 @@ the rule does not spell out.
   - Why: A command in the wrong shell's syntax fails, or worse, does something different from what was intended.
 - `AID-014` DON'T send secrets, credentials, or proprietary source code to third-party services, including other AI APIs and consumer AI chat apps, unless the project's data-privacy terms allow it; use enterprise plans or APIs whose terms isolate your data, and scrub secrets first
   - Why: Anything sent to a third party leaves your control and may be logged, kept or used for training, and consumer chat apps usually give the weakest guarantees.
-- `AID-021` DON'T give agentic desktop tools (e.g., Claude Code, Claude Cowork) access beyond the folders a task needs; scope them to specific project directories and enforce it with their permission settings (see AID-012)
+- `AID-021` DON'T give agentic desktop tools (e.g., Claude Code, Codex, Cursor's agent) access beyond the folders a task needs; scope them to specific project directories and enforce it with their permission settings (see AID-012)
   - Why: An agent can read or change anything it can reach, so a mistake or an injected instruction is limited only by the folders it was given.
 - `AID-022` DON'T run AI tools or extensions that hold company access on unmanaged devices; require SSO, role-based access limits, and routing through the company's API gateway
   - Why: An unmanaged device is outside the company's security controls, so access held there can be stolen or misused without anyone seeing it.
@@ -58,7 +58,7 @@ the rule does not spell out.
 
 ## Project context
 
-- `AID-015` DO keep the project's instruction file current (CLAUDE.md at the repo root or .claude/CLAUDE.md; .github/copilot-instructions.md for Copilot) with the build, test, lint, and type-check commands and the project's conventions, and never put secrets in it
+- `AID-015` DO keep the project's instruction file current (AGENTS.md, read by many coding agents; CLAUDE.md at the repo root or .claude/CLAUDE.md for Claude Code; .github/copilot-instructions.md for Copilot) with the build, test, lint, and type-check commands and the project's conventions, and never put secrets in it
   - Why: Every session starts with no memory of the project; the instruction file gives it the right commands and conventions instead of guesses.
 - `AID-016` DO keep sessions focused: start a fresh session or compact the context between unrelated tasks, and keep durable project knowledge in the instruction file instead of the conversation, because answer quality can degrade as the context window fills
   - Why: A crowded context mixes unrelated details into answers, while knowledge kept in a file survives every session.

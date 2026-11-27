@@ -182,3 +182,26 @@ TWD-003 (don't add Prettier unasked).
 | LNT-010 | C4 | Unchanged in substance |
 | LNT-011 | P2 | Narrowed: Prettier 3 already skips node_modules; reason changed from performance to generated files |
 | LNT-012 | P3 | VS Code example added |
+## Model-neutral wording (2026-11-27)
+
+At Abdullrahman's request the skill was made generic rather than tied to Claude.
+SKILL.md already had no Claude-specific instructions and uses the open Agent
+Skills format; these rules named Claude, its models or its files and were
+reworded. No rule was added, removed or renumbered; the total stays 439.
+
+| Rule | Was | Now |
+|---|---|---|
+| AIF-005 | Haiku 5.5 for simple work, Sonnet 5.5 as the default (as of November 2026) | A provider's small, fast tier; a balanced mid-tier model as the default |
+| AIF-025 | Haiku 5.5 under Opus 5.5 or Sonnet 5.5 | A provider's small tier under its flagship or mid-tier model |
+| AIF-038 | Claude's adaptive thinking and effort levels; Opus 4.8 rejects thinking budgets | Use the reasoning control the provider currently documents; cap total tokens, time and spend |
+| AIF-039 | Example: Claude Mythos 5 through Project Glasswing | Example: models released only to vetted organizations |
+| SKL-001, SKL-004 | CLAUDE.md | The project instruction file, e.g. AGENTS.md or CLAUDE.md |
+| AID-015 | CLAUDE.md, copilot-instructions.md | AGENTS.md (read by many coding agents) listed first |
+| GIT-009 | CLAUDE.md, copilot-instructions.md | AGENTS.md added |
+| AID-021 | Claude Code, Claude Cowork | Claude Code, Codex, Cursor's agent |
+
+Also changed: the intro of `ai-assisted-development.md` ("the agent", not
+"Claude"), the README (any agent that supports Agent Skills, with an install note
+for other agents) and the plugin description in `marketplace.json`. The Claude
+Code plugin and the `ays.skill` upload remain, as Claude-specific ways to install
+the same skill.

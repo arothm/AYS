@@ -32,7 +32,7 @@ to judge cases the rule does not spell out.
 
 ## Secrets
 
-- `GIT-009` DON'T store or commit plain-text secrets (API keys, personal access tokens, service credentials, private SSH keys, production certificates, .env files) in any repository, public or private, in workspace configuration files, or in AI prompts, repository instruction files (e.g., CLAUDE.md, copilot-instructions.md), and skill files; use environment variables or a secrets manager, and if a secret is ever committed, revoke and rotate it, because deleting it from history does not undo the exposure
+- `GIT-009` DON'T store or commit plain-text secrets (API keys, personal access tokens, service credentials, private SSH keys, production certificates, .env files) in any repository, public or private, in workspace configuration files, or in AI prompts, repository instruction files (e.g., AGENTS.md, CLAUDE.md, copilot-instructions.md), and skill files; use environment variables or a secrets manager, and if a secret is ever committed, revoke and rotate it, because deleting it from history does not undo the exposure
   - Why: Repositories get cloned, forked and leaked, and bots scan public ones within minutes; only revoking the secret removes the risk.
 
 ## Safety and recovery

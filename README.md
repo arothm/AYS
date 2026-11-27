@@ -1,12 +1,14 @@
 # AYS — Abdullrahman Yasser Skill
 
 An Agent Skill that carries Abdullrahman Yasser's engineering knowledge, so that
-when Claude works on a task it does it the way he would himself.
+when an AI coding agent works on a task it does it the way he would himself. It
+uses the open Agent Skills format, so it is not tied to one model or vendor: any
+agent that reads `SKILL.md` skills can use it.
 
 It holds **439 rules** across web (HTML, CSS, JavaScript, delivery, SEO), DevOps,
 linting and formatting, Git, npm/pnpm, Bun, Tailwind, React, AI-assisted development, LLM-powered
 features, MCP servers and Agent Skills. Every rule carries a one-line **Why**, so
-Claude can judge cases the rule doesn't spell out. On top sits a working method
+the agent can judge cases the rule doesn't spell out. On top sits a working method
 assembled from those rules: plan first, change in small verified steps, prove it
 in a real browser, ask before anything destructive, and cite the rule behind
 every decision. A checker scans a project for the 67 rules a script can detect.
@@ -23,17 +25,21 @@ every decision. A checker scans a project for the 67 rules a script can detect.
 **Claude Desktop / Cowork:** upload [`ays.skill`](ays.skill) as a custom skill
 in the app's skill settings.
 
-**Manual:** copy `skills/ays` into `~/.claude/skills/`.
+**Claude, manual:** copy `skills/ays` into `~/.claude/skills/`.
+
+**Any other agent that supports Agent Skills** (e.g., Codex, GitHub Copilot,
+Cursor, Gemini CLI): copy `skills/ays` into the folder where that agent looks
+for skills; each tool documents its own path.
 
 ## Use
 
 It loads by itself when a task matches its description: any coding, review,
 refactor, build, test, deploy or repository work in the areas above. To force it,
-say "use ays". Claude then loads only the rule files the task needs (a CSS fix
+say "use ays". The agent then loads only the rule files the task needs (a CSS fix
 loads `web-css.md`, not the SEO rules) and cites rule IDs such as `WEB-224` in
 what it reports.
 
-To check a project, say "use ays to check this project". Claude runs the checker,
+To check a project, say "use ays to check this project". The agent runs the checker,
 then reads the code against the rules a script can't judge, and reports each
 finding with its rule ID and Why. You can run the checker yourself:
 
@@ -94,18 +100,18 @@ Everything is Python standard library: no install step, no dependencies.
 ## Limits
 
 - **The checker covers 67 of 439 rules.** The rest need judgment and are applied
-  by Claude reading the code. The checker reads source text, not a rendered page:
+  by the agent reading the code. The checker reads source text, not a rendered page:
   it parses HTML with the standard library and scans CSS and JavaScript line by
   line with comments and strings blanked out, so it misses breaches that only
   appear at runtime and can flag a `review` item that is actually fine. It does
   not check inline `<style>`/`<script>` blocks or template languages yet.
 - **Coverage has gaps.** There are no rules yet for backend frameworks,
   databases, server-side security, TypeScript configuration or DevOps
-  operations; see `docs/rule-revisions.md`. In those areas Claude says the rule
-  is not from AYS.
+  operations; see `docs/rule-revisions.md`. In those areas the agent says its
+  advice is not from AYS.
 - **Not yet tested in a live session.** The files validate and the bundle
-  builds, but confirming that Claude loads the skill for the right requests
-  (SKL-008) still has to be done after installing it.
+  builds, but confirming that an agent loads the skill for the right requests
+  (SKL-008) still has to be done after installing it, in each agent you use.
 
 ## License
 
