@@ -19,7 +19,7 @@ every decision. A checker scans a project for the 67 rules a script can detect.
 
 ```
 /plugin marketplace add arothm/AYS
-/plugin install ays@ccskill
+/plugin install ays@ays
 ```
 
 **Claude Desktop / Cowork:** upload [`ays.skill`](ays.skill) as a custom skill
@@ -28,8 +28,17 @@ in the app's skill settings.
 **Claude, manual:** copy `skills/ays` into `~/.claude/skills/`.
 
 **Any other agent that supports Agent Skills** (e.g., Codex, GitHub Copilot,
-Cursor, Gemini CLI): copy `skills/ays` into the folder where that agent looks
-for skills; each tool documents its own path.
+Cursor, Gemini CLI): install it from GitHub with the open-source
+[skills CLI](https://github.com/vercel-labs/skills), which asks which agents to
+add it to (`-a <agent>` picks one, `-g` installs it for your user rather than
+the project):
+
+```
+npx skills add arothm/AYS
+```
+
+Or copy `skills/ays` into the folder where that agent looks for skills; each
+tool documents its own path.
 
 ## Use
 

@@ -1,10 +1,10 @@
 {
-  "name": "ccskill",
+  "name": "ays",
   "owner": {
     "name": "arothm"
   },
   "metadata": {
-    "description": "Personal Claude skills marketplace.",
+    "description": "Abdullrahman Yasser's AYS skill.",
     "version": "2.0.0"
   },
   "plugins": [
