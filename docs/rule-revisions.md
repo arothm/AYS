@@ -199,6 +199,7 @@ reworded. No rule was added, removed or renumbered; the total stays 439.
 | AID-015 | CLAUDE.md, copilot-instructions.md | AGENTS.md (read by many coding agents) listed first |
 | GIT-009 | CLAUDE.md, copilot-instructions.md | AGENTS.md added |
 | AID-021 | Claude Code, Claude Cowork | Claude Code, Codex, Cursor's agent |
+| AIF-011 | Example: tiktoken for OpenAI models only | Also the token-counting endpoints Anthropic and Google provide (added 2026-11-28) |
 
 Also changed: the intro of `ai-assisted-development.md` ("the agent", not
 "Claude"), the README (any agent that supports Agent Skills, with an install note

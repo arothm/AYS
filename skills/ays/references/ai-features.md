@@ -49,7 +49,7 @@ reason to follow it; use it to judge cases the rule does not spell out.
   - Why: Raw tool output wastes tokens on noise and can carry injected instructions.
 - `AIF-010` DO supply precise context through retrieval (RAG) or modular prompt sections instead of filling the context window, trim or summarize history before it nears the limit, and ground factual answers in retrieved sources rather than the model's memory alone; on critical paths, show inline citations to those sources and verify automatically that each claim is supported before the answer is used
   - Why: A stuffed context dilutes what matters and hits limits, while retrieved sources reduce made-up answers, and citations plus a support check catch the ones that remain before they cause harm.
-- `AIF-011` DO count tokens before sending, using the provider's own tokenizer or token-counting API (e.g., tiktoken for OpenAI models), so requests do not hit the context limit or get truncated
+- `AIF-011` DO count tokens before sending, using the provider's own tokenizer or token-counting API (e.g., tiktoken for OpenAI models, or the token-counting endpoints Anthropic and Google provide), so requests do not hit the context limit or get truncated
   - Why: A request over the limit fails, or loses part of its input without warning.
 - `AIF-015` DO validate dynamic context pipelines for null or missing database values, so placeholder text such as "{!Contact.FirstName}" or "null" never reaches the model
   - Why: Placeholders and nulls in a prompt produce nonsense answers that look like real ones.
