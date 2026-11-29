@@ -40,6 +40,12 @@ npx skills add arothm/AYS
 Or copy `skills/ays` into the folder where that agent looks for skills; each
 tool documents its own path.
 
+**[Open AY Desktop](https://github.com/arothm/OpenAYDesktop):** in Settings >
+Skills, import from GitHub and paste `https://github.com/arothm/AYS`, then turn
+AYS on for a chat, a project or Session defaults. **Update from GitHub** fetches
+later changes. Running its scripts needs commands allowed in a shared folder
+and Python on the PATH.
+
 ## Use
 
 It loads by itself when a task matches its description: any coding, review,

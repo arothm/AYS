@@ -41,11 +41,12 @@ Tailwind and React imports) instead of asking. Files marked "load only when"
 apply only to projects that use that tool.
 
 To read a rule cited by ID, or find rules on a topic, run the bundled script by
-its absolute path (this skill's directory, not the user's project):
+its absolute path (this skill's directory, not the user's project). Keep the
+double quotes around paths: the skill's directory may contain spaces.
 
 ```
-python <skill-dir>/scripts/rules.py show WEB-024
-python <skill-dir>/scripts/rules.py search "lazy"
+python "<skill-dir>/scripts/rules.py" show WEB-024
+python "<skill-dir>/scripts/rules.py" search "lazy"
 ```
 
 ## Checking a project
@@ -54,8 +55,8 @@ When asked to check, audit or review a project against AYS (or before declaring
 web work done), run the checker on the project root:
 
 ```
-python <skill-dir>/scripts/check.py <project-dir>
-python <skill-dir>/scripts/check.py --rules      # which rules it covers
+python "<skill-dir>/scripts/check.py" "<project-dir>"
+python "<skill-dir>/scripts/check.py" --rules      # which rules it covers
 ```
 
 It reports `file:line  RULE-ID  severity  message`. An `error` breaks the rule as
