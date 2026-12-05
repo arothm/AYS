@@ -5,9 +5,10 @@ when an AI coding agent works on a task it does it the way he would himself. It
 uses the open Agent Skills format, so it is not tied to one model or vendor: any
 agent that reads `SKILL.md` skills can use it.
 
-It holds **439 rules** across web (HTML, CSS, JavaScript, delivery, SEO), DevOps,
-linting and formatting, Git, npm/pnpm, Bun, Tailwind, React, AI-assisted development, LLM-powered
-features, MCP servers and Agent Skills. Every rule carries a one-line **Why**, so
+It holds **462 rules** across web (HTML, CSS, JavaScript, delivery, SEO), DevOps,
+linting and formatting, build tools and Vite, Git, npm/pnpm, Bun, Tailwind,
+React, AI-assisted development, LLM-powered features, MCP servers and Agent
+Skills. Every rule carries a one-line **Why**, so
 the agent can judge cases the rule doesn't spell out. On top sits a working method
 assembled from those rules: plan first, change in small verified steps, prove it
 in a real browser, ask before anything destructive, and cite the rule behind
@@ -114,7 +115,7 @@ Everything is Python standard library: no install step, no dependencies.
 
 ## Limits
 
-- **The checker covers 67 of 439 rules.** The rest need judgment and are applied
+- **The checker covers 67 of 462 rules.** The rest need judgment and are applied
   by the agent reading the code. The checker reads source text, not a rendered page:
   it parses HTML with the standard library and scans CSS and JavaScript line by
   line with comments and strings blanked out, so it misses breaches that only

@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "ays",
-      "description": "Abdullrahman Yasser's engineering rules and working method, so an AI coding agent works the way he would: web (HTML, CSS, JavaScript, delivery, SEO), DevOps, linting and formatting, Git, npm/pnpm, Bun, Tailwind, React, AI-assisted development, LLM features, MCP servers and Agent Skills.",
+      "description": "Abdullrahman Yasser's engineering rules and working method, so an AI coding agent works the way he would: web (HTML, CSS, JavaScript, delivery, SEO), DevOps, linting and formatting, build tools and Vite, Git, npm/pnpm, Bun, Tailwind, React, AI-assisted development, LLM features, MCP servers and Agent Skills.",
       "source": "./",
       "strict": false,
       "skills": [

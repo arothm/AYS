@@ -47,7 +47,7 @@ spell out.
   - Why: == converts types with surprising results ("0" == false is true); === compares without converting.
 - `WEB-231` DO use the nullish coalescing operator (??) for default values so valid falsy values like 0 and "" are kept (unlike ||)
   - Why: || replaces every falsy value, so a legitimate 0 or empty string becomes the default; ?? replaces only null and undefined.
-- `WEB-232` DON'T pollute the global scope; use ES modules, block scope, or closures
+- `WEB-232` DON'T pollute the global scope (e.g., attaching helpers to window.myUtil); share code through ES module import/export, and otherwise use block scope or closures
   - Why: Globals collide with other scripts and libraries and can be changed from anywhere, which makes bugs hard to trace.
 - `WEB-233` DON'T use var; use const or let
   - Why: var is function-scoped and hoisted, which causes bugs in loops and blocks; let and const are block-scoped.

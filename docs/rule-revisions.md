@@ -182,6 +182,63 @@ TWD-003 (don't add Prettier unasked).
 | LNT-010 | C4 | Unchanged in substance |
 | LNT-011 | P2 | Narrowed: Prettier 3 already skips node_modules; reason changed from performance to generated files |
 | LNT-012 | P3 | VS Code example added |
+## Batch 4: build tools, bundlers and Vite (2026-12-05)
+
+27 rules received in five sections (labelled here 1.3-1 to 1.3-4 modules;
+2.7-D1 to D4 the bundler decision framework and 2.7-G1 to G3 its guidelines;
+3.4-1 to 3.4-4 Vite adoption; 4.4-1 to 4.4-4 environment and syntax; 5.3-C1 to
+C4 the deployment checklist and 5.3-1 to 5.3-4 its DOs and DON'Ts), vetted and
+approved by Abdullrahman as proposed. Result: two new areas, BLD (build tools
+and modules, `references/build-tools.md`, 10 rules) and VIT (Vite,
+`references/vite.md`, 13 rules), and WEB-232 and GIT-009 extended; nothing
+dropped. The total goes from 439 to 462.
+
+Facts checked 2026-12-05: Vite 8 (stable March 2026) bundles with Rolldown and
+minifies with Oxc by default, replacing esbuild and Rollup inside Vite
+(vite.dev); Vite exposes only `VITE_`-prefixed (or `envPrefix`) variables to
+client code, and `%NAME%` in index.html inserts only env variables
+(vite.dev/guide/env-and-mode); esbuild cannot lower ES6+ syntax to ES5 (esbuild
+docs, issue #3743); webpack 6 is not released, webpack 5 is current (webpack
+2026 roadmap).
+
+`build-tools.md` opens by naming Vite as the default for new web apps (RCT-005),
+because the bundler framework itself doesn't mention it.
+
+### Extended
+
+| Rule | Batch rules | Added |
+|---|---|---|
+| WEB-232 | 1.3-2 | The `window.myUtil` example; share code through ES module import/export |
+| GIT-009 | 4.4-4 | `.env.local` and `.env.*.local` named; GIT-009 already covered every repository, not only public ones |
+
+### Added
+
+| Rule | Batch rules | Change from the original wording |
+|---|---|---|
+| BLD-001 | 1.3-1 | "Localized application bundles" and "graph compilation" reworded: one explicit entry file per bundle or page |
+| BLD-002 | 1.3-3 | Scoped to apps built with a bundler; install and import instead (PKG-009, WEB-175) |
+| BLD-003 | 1.3-4 | `import` can also load CommonJS packages |
+| BLD-004 | 2.7-D1 | Unchanged in substance |
+| BLD-005 | 2.7-D2 | Unchanged; Why notes Vite 8's Rolldown keeps Rollup's plugin API |
+| BLD-006 | 2.7-D3 | Unchanged in substance |
+| BLD-007 | 2.7-D4 | Unchanged in substance |
+| BLD-008 | 2.7-G1 | Needs the `terser` package (and `build.minify: 'terser'` in Vite); the default minifier is faster |
+| BLD-009 | 2.7-G2 | Unchanged in substance |
+| BLD-010 | 2.7-G3 | "Legacy, invalid syntax paradigms" made concrete: esbuild can't output ES5; use SWC or Babel |
+| VIT-001 | 3.4-1 | Unchanged in substance |
+| VIT-002 | 3.4-2 | "Dynamic scope hashing" reworded: locally scoped, hashed class names |
+| VIT-003 | 3.4-3 | `%PUBLIC_URL%` named as create-react-app's; use root-absolute paths to `public/` |
+| VIT-004 | 3.4-4 | Reworded: don't use `vite build` or `build --watch` as the dev loop; use the dev server |
+| VIT-005 | 4.4-1, 5.3-3 | **Corrected:** the prefix doesn't protect secrets, every `VITE_` variable is public (agrees with WEB-258); merged with "don't deploy un-prefixed backend keys" as no empty `envPrefix` and no server keys through `define` |
+| VIT-006 | 4.4-2 | Unchanged in substance |
+| VIT-007 | 4.4-3 | Scoped to client code; server code keeps `process.env` (BUN-012) |
+| VIT-008 | 5.3-C1 | Unchanged in substance |
+| VIT-009 | 5.3-C2, 5.3-1 | Merged duplicates; check the network log (WEB-005); `vite preview` is not a production server |
+| VIT-010 | 5.3-C3 | Reworded: imports, or root-absolute paths to `public/` files |
+| VIT-011 | 5.3-C4 | Vite inlines the variables at build time, so they must exist in the build environment |
+| VIT-012 | 5.3-2 | Or `build.outDir` if changed; `upload-pages-artifact` as the example |
+| VIT-013 | 5.3-4 | Reworded from "commit" to put: no server code or `.env` in `public/` or the deployed output |
+
 ## Model-neutral wording (2026-11-27)
 
 At Abdullrahman's request the skill was made generic rather than tied to Claude.
