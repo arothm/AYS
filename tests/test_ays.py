@@ -56,7 +56,7 @@ def write(root, rel, text):
         f.write(text)
 
 
-SKILL_MD = "---\nname: x\ndescription: d\n---\nLoad `references/a.md`.\n"
+SKILL_MD = "---\nname: x\ndescription: d\n---\n### Group\n\nLoad `references/a.md`.\n"
 
 
 class RulesTest(unittest.TestCase):
@@ -137,6 +137,12 @@ class RulesTest(unittest.TestCase):
         p = self.problems({"a.md": "- `WEB-001` one\n"}, SKILL_MD + "Also `references/c.md`.\n")
         self.assertTrue(any("c.md, which does not exist" in x for x in p), p)
 
+    def test_reference_file_outside_a_group(self):
+        md = "---\nname: x\ndescription: d\n---\nLoad `references/a.md`.\n"
+        p = self.problems({"a.md": "- `WEB-001` one\n"}, md)
+        self.assertEqual(p, ["SKILL.md links references/a.md outside a group; "
+                             "put it under a ### group heading"])
+
     def test_skill_md_cites_missing_rule(self):
         p = self.problems({"a.md": "- `WEB-001` one\n"}, SKILL_MD + "Follow GIT-404.\n")
         self.assertTrue(any("GIT-404" in x for x in p), p)
@@ -152,6 +158,15 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r"(?m)^\*\*[A-Z]{3}-\d{3}\*\* ", doc)), len(found))
         self.assertEqual(doc.count("*Why:* "), len(found))
         self.assertIn("**GIT-009**", doc)
+
+    def test_export_nests_files_under_their_group(self):
+        doc = rules.export(SKILL)
+        heads = re.findall(r"(?m)^## (.+)$", doc)
+        self.assertEqual(heads[:4], ["Frontend", "Backend", "DevOps", "AI"])
+        self.assertEqual(len(re.findall(r"(?m)^### ", doc)), 18)
+        self.assertLess(doc.index("## Frontend"), doc.index("### Web — HTML"))
+        self.assertLess(doc.index("## DevOps"), doc.index("### Git"))
+        self.assertLess(doc.index("## AI"), doc.index("### Agent Skills"))
 
 
 class CheckTest(unittest.TestCase):

@@ -5,10 +5,16 @@ when an AI coding agent works on a task it does it the way he would himself. It
 uses the open Agent Skills format, so it is not tied to one model or vendor: any
 agent that reads `SKILL.md` skills can use it.
 
-It holds **462 rules** across web (HTML, CSS, JavaScript, delivery, SEO), DevOps,
-linting and formatting, build tools and Vite, Git, npm/pnpm, Bun, Tailwind,
-React, AI-assisted development, LLM-powered features, MCP servers and Agent
-Skills. Every rule carries a one-line **Why**, so
+It holds **462 rules** in four groups:
+
+- **Frontend:** web (HTML, CSS, JavaScript, delivery, SEO), build tools, Vite,
+  Tailwind and React.
+- **Backend:** Bun so far; more backend rules are coming.
+- **DevOps:** hosting and CI/CD, linting and formatting, Git and npm/pnpm.
+- **AI:** AI-assisted development, LLM-powered features, MCP servers and Agent
+  Skills.
+
+Every rule carries a one-line **Why**, so
 the agent can judge cases the rule doesn't spell out. On top sits a working method
 assembled from those rules: plan first, change in small verified steps, prove it
 in a real browser, ask before anything destructive, and cite the rule behind
@@ -81,7 +87,7 @@ python skills/ays/scripts/rules.py export -o ays-rules.md
 
 ```
 skills/ays/
-  SKILL.md                     working method + which file to load when
+  SKILL.md                     working method + which file to load when, by group
   references/                  the rules and their Whys, one file per area
   scripts/rules.py             show / search / export / validate the rules
   scripts/check.py             scan a project for detectable rule breaches
@@ -97,7 +103,10 @@ tests/test_ays.py              unit tests for rules.py, check.py and build.py
    next free number in their area, and need a `  - Why:` line directly under
    them. When merging two rules, list the retired ID under the file's
    `## Merged rules` heading. A new area prefix must be added to `AREAS` in
-   `rules.py`. If `check.py` checks the rule, keep its ID in sync
+   `rules.py`, and a new reference file needs a row in SKILL.md's routing
+   table under its group heading (`### Frontend`, `### Backend`, `### DevOps`
+   or `### AI`); the export and the Word list take their sections from
+   there. If `check.py` checks the rule, keep its ID in sync
    there (a test fails if a checked ID stops existing).
 2. Check and rebuild:
 

@@ -15,7 +15,10 @@ Why.
 ## Load only what the task needs
 
 Read the matching files in `references/` before writing or reviewing code. Load
-every row that applies; skip the rest.
+every row that applies, in any group; skip the rest. The files fall into four
+groups: Frontend, Backend, DevOps and AI.
+
+### Frontend
 
 | Task touches | Load |
 |---|---|
@@ -24,15 +27,30 @@ every row that applies; skip the rest.
 | JavaScript or TypeScript | `references/web-javascript.md` |
 | Serving, performance, protocols, browser testing, dependency updates | `references/web-delivery.md` |
 | Public pages meant to rank or be cited | `references/web-seo.md` |
-| Hosting, VPS, CI/CD, environments | `references/devops.md` |
-| Linters, formatters, static analysis, Git hooks, editor settings (ESLint, Prettier) | `references/linting-formatting.md` |
 | Build setup, entry points, module systems, bundlers, minifiers (Webpack, Rollup, esbuild, Parcel) | `references/build-tools.md` |
 | Vite projects | `references/vite.md` |
-| Any commit, branch, merge, undo or push | `references/git.md` |
-| package.json / npm / pnpm, or installing any package | `references/package-management.md` |
-| Bun projects | `references/bun.md` |
 | Tailwind projects | `references/tailwind.md` |
 | React projects | `references/react.md` |
+
+### Backend
+
+| Task touches | Load |
+|---|---|
+| Bun projects | `references/bun.md` |
+
+### DevOps
+
+| Task touches | Load |
+|---|---|
+| Hosting, VPS, CI/CD, environments | `references/devops.md` |
+| Linters, formatters, static analysis, Git hooks, editor settings (ESLint, Prettier) | `references/linting-formatting.md` |
+| Any commit, branch, merge, undo or push | `references/git.md` |
+| package.json / npm / pnpm, or installing any package | `references/package-management.md` |
+
+### AI
+
+| Task touches | Load |
+|---|---|
 | Any change larger than a one-line fix | `references/ai-assisted-development.md` |
 | Features that call LLMs or ML models, or choosing an AI model or provider | `references/ai-features.md` |
 | MCP servers or clients | `references/mcp-servers.md` |

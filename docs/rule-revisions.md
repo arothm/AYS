@@ -263,3 +263,23 @@ Also changed: the intro of `ai-assisted-development.md` ("the agent", not
 for other agents) and the plugin description in `marketplace.json`. The Claude
 Code plugin and the `ays.skill` upload remain, as Claude-specific ways to install
 the same skill.
+## Four groups: Frontend, Backend, DevOps, AI (2026-12-05)
+
+At Abdullrahman's request the reference files were sorted into four top-level
+groups. This is a heading level only: no rule was added, removed, renumbered or
+reworded, no file was renamed or moved, and the total stays 462. SKILL.md's
+routing table is split under `### Frontend`, `### Backend`, `### DevOps` and
+`### AI`. `rules.py export` (and so the Word list) now runs group, then file,
+then topic, and `rules.py validate` fails if a reference file is linked outside
+a group.
+
+| Group | Files |
+|---|---|
+| Frontend | `web-html.md`, `web-css.md`, `web-javascript.md`, `web-delivery.md`, `web-seo.md`, `build-tools.md`, `vite.md`, `tailwind.md`, `react.md` |
+| Backend | `bun.md` (backend rules are to come in a later batch) |
+| DevOps | `devops.md`, `linting-formatting.md`, `git.md`, `package-management.md` |
+| AI | `ai-assisted-development.md`, `ai-features.md`, `mcp-servers.md`, `agent-skills.md` |
+
+`web-delivery.md` mixes browser testing and performance with HTTP serving; it
+sits under Frontend. Git, package management and linting apply to any project
+and sit under DevOps as tooling and process.

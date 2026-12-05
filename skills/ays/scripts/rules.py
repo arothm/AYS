@@ -39,6 +39,22 @@ MERGE = re.compile(r"((?:[A-Z]{3}-\d{3}(?: and )?)+) → ([A-Z]{3}-\d{3})")
 LINK = re.compile(r"`references/([^`]+\.md)`")
 
 
+def groups(skill_md: str) -> dict[str, str]:
+    """Map each reference file to its group: the `### ` heading it is first
+    linked under in SKILL.md (Frontend, Backend, DevOps, AI). A file first
+    linked outside any group maps to ""."""
+    found: dict[str, str] = {}
+    group = ""
+    for line in skill_md.splitlines():
+        if line.startswith("### "):
+            group = line[4:].strip()
+        elif line.startswith(("# ", "## ")):
+            group = ""
+        for name in LINK.findall(line):
+            found.setdefault(name, group)
+    return found
+
+
 def load(skill_dir: str):
     """Return (rules, merges, problems). rules maps ID -> (file, text, why)."""
     rules: dict[str, tuple[str, str, str]] = {}
@@ -110,24 +126,33 @@ def validate(skill_dir: str) -> list[str]:
         problems.append(f"references/{n} is not linked from SKILL.md, so it will never load")
     for n in sorted(linked - present):
         problems.append(f"SKILL.md links references/{n}, which does not exist")
+    for n, group in sorted(groups(skill).items()):
+        if not group:
+            problems.append(f"SKILL.md links references/{n} outside a group; "
+                            "put it under a ### group heading")
     return problems
 
 
 def export(skill_dir: str) -> str:
-    """The whole rule set as one Markdown document, in SKILL.md's routing order."""
+    """The whole rule set as one Markdown document, in SKILL.md's routing order:
+    group (##), then file (###), then topic (####)."""
     with open(os.path.join(skill_dir, "SKILL.md"), encoding="utf-8") as f:
-        order = list(dict.fromkeys(LINK.findall(f.read())))
+        order = groups(f.read())
     rules, merges, _ = load(skill_dir)
     out = ["# AYS — Abdullrahman Yasser Skill: the rules", "",
            f"{len(rules)} rules. Each has an ID, the rule, and why to follow it.", ""]
-    for name in order:
+    current = None
+    for name, group in order.items():
+        if group and group != current:
+            out += ["", "## " + group, ""]
+            current = group
         with open(os.path.join(skill_dir, "references", name), encoding="utf-8") as f:
             text = f.read().partition("## Merged rules")[0]
         for line in text.splitlines():
             if line.startswith("# "):
-                out += ["", "## " + line[2:], ""]
+                out += ["", "### " + line[2:], ""]
             elif line.startswith("## "):
-                out += ["", "### " + line[3:], ""]
+                out += ["", "#### " + line[3:], ""]
             elif RULE.match(line):
                 rid, rule = RULE.match(line).groups()
                 out += [f"**{rid}** {rule}", "", f"*Why:* {rules[rid][2]}", ""]
